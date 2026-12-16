@@ -34,7 +34,7 @@ function helpers(loc) {
   const m = /\/\* >>> frame-origin helpers \*\/([\s\S]*?)\/\* <<< frame-origin helpers \*\//.exec(src);
   assert.ok(m, 'Marker frame-origin helpers fehlen');
   const ctx = { location: loc, URL };
-  vm.runInNewContext(m[1] + ';this.trustedOrigin=trustedOrigin;this.frameTarget=frameTarget;this.heightFromMessage=heightFromMessage;this.isExternal=isExternal;', ctx);
+  vm.runInNewContext(m[1] + ';this.trustedOrigin=trustedOrigin;this.frameTarget=frameTarget;this.heightFromMessage=heightFromMessage;', ctx);
   return ctx;
 }
 const prod = { origin: 'https://consulting.luport.de', protocol: 'https:', hostname: 'consulting.luport.de', href: 'https://consulting.luport.de/' };
@@ -90,23 +90,13 @@ test('app.js: nur erlaubte feste URLs, keine externen Skripte', () => {
   assert.ok(existsSync(join(projects, COPIES.consulting[0])));
 });
 
-test('isExternal: Einträge mit external und https-href öffnen eine Detailkarte statt der fremden Seite', () => {
-  const h = helpers(prod);
-  assert.ok(h.isExternal({ external: true, href: 'https://www.yakup-bewegung.de/' }));
-  assert.ok(!h.isExternal({ external: true }));
-  assert.ok(!h.isExternal({ href: 'https://x.example/' }));
-  assert.ok(!h.isExternal({ external: true, href: 'javascript:alert(1)' }));
-  assert.ok(!h.isExternal({ id: 'a', file: '/a/' }));
-});
-
-test('app.js: externe Karten öffnen die Detailkarte, erst deren Button führt mit target _blank, rel noopener, Pfeil zur Website', () => {
+test('jede Karte öffnet ihre Detailseite im Viewer: kein external/href, keine Detailkarte, kein Link nach außen', () => {
   const src = rd(COPIES.consulting[0]);
-  assert.doesNotMatch(src, /a\.target='_blank'/);
-  const det = slice(src, 'function renderDetail', 'function showProject');
-  assert.match(det, /class="dcta" href="'\+esc\(p\.href\)\+'" target="_blank" rel="noopener"/);
-  assert.match(det, /↗/);
+  assert.doesNotMatch(src, /isExternal|renderDetail|\$\('detail'\)|a\.target='_blank'/);
+  assert.match(src, /if\(!soon\)\{a\.href='#'\+encodeURIComponent\(p\.id\);/);
   assert.match(src, /if\(PROJECTS\[i\]\.id===id&&!PROJECTS\[i\]\.soon\)return PROJECTS\[i\];/);
-  assert.match(rd('luport-consulting-site/index.html'), /<div class="detail" id="detail" hidden><\/div>/);
+  assert.doesNotMatch(rd('luport-consulting-site/css/style.css'), /\.detail|\.dcta/);
+  assert.doesNotMatch(rd('luport-consulting-site/index.html'), /id="detail"/);
 });
 
 // ---- Robustheit: fremde Frames, kaputter Hash, Escaping ----
