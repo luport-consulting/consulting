@@ -29,9 +29,16 @@ test('CNAME consulting.luport.de, README mit Urheberhinweis', () => {
   assert.match(read('.gitignore'), /^\.env$/m);
 });
 
-test('zwei Einträge, beide mit eigener Detailseite im Viewer: file-aggregator und yakup (Kundenreferenz)', () => {
+test('drei Einträge, alle mit eigener Detailseite im Viewer: file-aggregator, yakup und unfallzentrale (Kundenreferenzen)', () => {
   const p = projects();
-  assert.equal(p.length, 2);
+  assert.equal(p.length, 3);
+  const u = p[2];
+  assert.equal(u.id, 'unfallzentrale');
+  assert.equal(u.external, undefined);
+  assert.equal(u.file, 'https://luport.de/unfallzentrale-referenz/');
+  assert.equal(u.thumb, 'media/unfallzentrale.webp');
+  assert.ok(u.desc.de && u.desc.en && u.alt.de && u.alt.en);
+  assert.ok(size('media/unfallzentrale.webp') <= 120 * 1024);
   const y = p[1];
   assert.equal(y.id, 'yakup');
   assert.equal(y.name, 'Yakup – Schmerzfrei durch Bewegung');

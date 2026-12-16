@@ -33,5 +33,22 @@ var PROJECTS=[
       de:"Website f\u00fcr das Bewegungs- und Mobilit\u00e4tscoaching von Yakup Filiz: schneller One-Pager mit Terminbuchung, ohne Build-Schritt.",
       en:"Website for Yakup Filiz's movement and mobility coaching: a fast one-pager with appointment booking, no build step."
     }
+  },
+  {
+    id:"unfallzentrale",
+    name:"Unfallzentrale \u2013 Instagram-Kit",
+    accent:"#2ea3f2",
+    accent2:"#9fd6fb",
+    tags:[{de:"Instagram",en:"Instagram"},{de:"Kundenprojekt",en:"Client project"},"ChatGPT"],
+    file:"https://luport.de/unfallzentrale-referenz/",
+    thumb:"media/unfallzentrale.webp",
+    alt:{
+      de:"Drei Stilreferenzen für Instagram-Beiträge in Blau und Weiß zum Thema Wildwechsel",
+      en:"Three blue and white style references for Instagram posts about deer crossing"
+    },
+    desc:{
+      de:"Instagram im Wochentakt: Ein Kit für ChatGPT erstellt jede Woche drei recherchierte Varianten und veröffentlicht die freigegebene über Metricool.",
+      en:"Instagram on a weekly cycle: a kit for ChatGPT creates three researched variants each week and publishes the approved one via Metricool."
+    }
   }
 ];
