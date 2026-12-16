@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { read, walk, size } from './common.mjs';
+import { relative } from 'node:path';
+import { read, root, walk, size } from './common.mjs';
 // Muster zusammengesetzt, damit der Name nicht im Klartext im Repo steht
 const NAME = new RegExp(['Fr', 'ank'].join(''), 'i');
 const NAME_FILE = new RegExp(['Fr', 'anks-File'].join(''), 'i');
@@ -59,7 +60,7 @@ test('drei Einträge, alle mit eigener Detailseite im Viewer: file-aggregator, y
 
 test('keine externen Requests beim Laden, kein Personenname', () => {
   for (const f of walk().filter((x) => /\.(html|css)$/.test(x))) {
-    const t = read(f.replace(/.*\/luport-consulting-site\//, ''));
+    const t = read(relative(root, f)) // unabhängig vom Ordnernamen;
     for (const m of t.matchAll(/\bsrc="([^"]*)"/g)) assert.ok(!/^(https?:)?\/\//.test(m[1]), `${f}: ${m[0]}`);
     for (const m of t.matchAll(/<link\b[^>]*\bhref="([^"]*)"/g)) assert.ok(!/^(https?:)?\/\//.test(m[1]), `${f}: ${m[0]}`);
     assert.ok(!/@import|fonts\.googleapis/.test(t), f);

@@ -7,15 +7,24 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const projects = join(here, '..', '..');
-const COPIES = {
-  'luport.de': ['luport.de/js/app.js', 'luport.de/css/style.css'],
-  ai: ['luport-ai.github.io/js/app.js', 'luport-ai.github.io/css/style.css'],
-  studio: ['luport-studio.github.io/js/app.js', 'luport-studio.github.io/css/style.css'],
-  games: ['luport-games.github.io/public/js/app.js', 'luport-games.github.io/public/css/style.css'],
-  consulting: ['luport-consulting-site/js/app.js', 'luport-consulting-site/css/style.css'],
+// Zwei Ordnerstrukturen: flach (alle Repos nebeneinander) oder ~/Projects/marketing
+// (luport.de oben, die Bereiche in ai/, studio/, games/, consulting/). Gefunden wird die erste, die es gibt.
+const flat = join(here, '..', '..');
+const marketing = join(here, '..', '..', '..');
+const LAYOUTS = {
+  'luport.de': [[flat, 'luport.de'], [marketing, 'luport.de']],
+  ai: [[flat, 'luport-ai.github.io'], [marketing, 'ai/luport-ai']],
+  studio: [[flat, 'luport-studio.github.io'], [marketing, 'studio/luport-studio']],
+  games: [[flat, 'luport-games.github.io/public'], [marketing, 'games/luport-games/public']],
+  consulting: [[flat, 'luport-consulting-site'], [marketing, 'consulting/luport-consulting']],
 };
-const rd = (p) => readFileSync(join(projects, p), 'utf8');
+const base = (name) => {
+  const hit = LAYOUTS[name].map(([root, dir]) => join(root, dir)).find((d) => existsSync(join(d, 'js', 'app.js')));
+  if (!hit) throw new Error(`${name}: Startseite nicht gefunden (${LAYOUTS[name].map(([r, d]) => join(r, d)).join(', ')})`);
+  return hit;
+};
+const COPIES = Object.fromEntries(Object.keys(LAYOUTS).map((n) => [n, [join(base(n), 'js/app.js'), join(base(n), 'css/style.css')]]));
+const rd = (p) => readFileSync(p, 'utf8');
 
 test('app.js und style.css sind in allen fünf Startseiten byte-gleich', () => {
   for (const i of [0, 1]) {
@@ -87,7 +96,7 @@ test('heightFromMessage: nimmt h und height, prüft Quelle und Herkunft', () => 
 test('app.js: nur erlaubte feste URLs, keine externen Skripte', () => {
   const src = rd(COPIES.consulting[0]).replace(/http:\/\/www\.w3\.org\/\d+\/svg/g, '');
   assert.ok(!/https?:\/\/(?!luport\.de|games\.luport\.de)/.test(src));
-  assert.ok(existsSync(join(projects, COPIES.consulting[0])));
+  assert.ok(existsSync(COPIES.consulting[0]));
 });
 
 test('jede Karte öffnet ihre Detailseite im Viewer: kein external/href, keine Detailkarte, kein Link nach außen', () => {
@@ -95,8 +104,8 @@ test('jede Karte öffnet ihre Detailseite im Viewer: kein external/href, keine D
   assert.doesNotMatch(src, /isExternal|renderDetail|\$\('detail'\)|a\.target='_blank'/);
   assert.match(src, /if\(!soon\)\{a\.href='#'\+encodeURIComponent\(p\.id\);/);
   assert.match(src, /if\(PROJECTS\[i\]\.id===id&&!PROJECTS\[i\]\.soon\)return PROJECTS\[i\];/);
-  assert.doesNotMatch(rd('luport-consulting-site/css/style.css'), /\.detail|\.dcta/);
-  assert.doesNotMatch(rd('luport-consulting-site/index.html'), /id="detail"/);
+  assert.doesNotMatch(rd(COPIES.consulting[1]), /\.detail|\.dcta/);
+  assert.doesNotMatch(rd(join(base('consulting'), 'index.html')), /id="detail"/);
 });
 
 // ---- Robustheit: fremde Frames, kaputter Hash, Escaping ----
