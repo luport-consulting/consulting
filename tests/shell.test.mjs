@@ -131,7 +131,7 @@ test('attachFit: Frame fremder Herkunft wirft nicht und meldet luport:measure', 
 });
 
 test('showProject: Sprache wird vor attachFit gesendet', () => {
-  assert.match(rd(COPIES.consulting[0]), /frame\.onload=function\(\)\{sendLangToFrame\(\);attachFit\(frame\);\}/);
+  assert.match(rd(COPIES.consulting[0]), /frame\.onload=function\(\)\{markEmbedded\(frame\);sendLangToFrame\(\);attachFit\(frame\);\}/);
 });
 
 test('route: kaputter Hash lässt die Seite nicht leer', () => {
