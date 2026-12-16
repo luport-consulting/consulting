@@ -6,7 +6,7 @@ Landing page of Luport Consulting (small tailor-made software), static, no exter
 Adresse / URL: https://consulting.luport.de/ (Datei `CNAME`; vorgesehenes Repo `luport-consulting/consulting`)
 
 - Projekt „File Aggregator“: Seite im eigenen Repo `file-aggregator`, ausgeliefert unter https://luport.de/file-aggregator/ und hier im Viewer geöffnet (cross-origin, Höhe und Sprache per `postMessage`).
-- Projekt „Yakup“: Kundenreferenz, Karte öffnet im Viewer eine Detailkarte (Bild, Schlagwörter, Text); von dort führt „Zur Website“ auf https://www.yakup-bewegung.de/ (neuer Tab, die fremde Seite wird nie eingebettet). Kartenbild `media/yakup.webp`: Aufnahme des oberen Bereichs der lokalen Fassung der Seite.
+- Projekt „Yakup“: Kundenreferenz, Karte öffnet wie alle Karten ihre Detailseite im Viewer (https://luport.de/yakup-referenz/, Repo `yakup-referenz`); von dort führt „Zur Website“ auf https://www.yakup-bewegung.de/ (neuer Tab, die fremde Seite wird nie eingebettet). Kartenbild `media/yakup.webp`: Aufnahme des oberen Bereichs der lokalen Fassung der Seite.
 - Tests: `npm test` (erwartet die Geschwister-Ordner unter `~/Projects/` für den Vergleich der Hülle).
 
 Impressum und Datenschutz: https://luport.de/impressum.html, https://luport.de/datenschutz.html

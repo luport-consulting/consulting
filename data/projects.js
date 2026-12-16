@@ -23,8 +23,7 @@ var PROJECTS=[
     accent:"#6ee07a",
     accent2:"#b8f5bf",
     tags:[{de:"Website",en:"Website"},{de:"Kundenprojekt",en:"Client project"},"HTML/CSS"],
-    external:true,
-    href:"https://www.yakup-bewegung.de/",
+    file:"https://luport.de/yakup-referenz/",
     thumb:"media/yakup.webp",
     alt:{
       de:"Startbereich der Website von Yakup Filiz mit Überschrift und Terminbutton",

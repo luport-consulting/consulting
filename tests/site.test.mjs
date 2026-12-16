@@ -18,7 +18,7 @@ test('Startseite: Hülle mit Akzent consulting, Marke Luport, Breadcrumb Luport 
   assert.match(h, /<a class="brand" href="https:\/\/luport\.de\/" target="_top"[^>]*>\s*<span class="dot"><\/span> Luport\s*<\/a>/);
   assert.match(h, /id="crumb-area" href="\/">Luport Consulting<\/a>/);
   assert.match(h, /Software · Werkzeuge · <span class="accent">Lösungen<\/span>/);
-  assert.match(h, /Kleine, maßgeschneiderte Software von Luport\. Werkzeuge öffnen sich direkt hier/);
+  assert.match(h, /Kleine, maßgeschneiderte Software von Luport\. Werkzeuge und Kundenprojekte öffnen sich direkt hier/);
   assert.match(h, /<iframe id="frame"/);
   assert.ok(h.includes('href="https://luport.de/impressum.html"') && h.includes('href="https://luport.de/datenschutz.html"'));
 });
@@ -29,15 +29,15 @@ test('CNAME consulting.luport.de, README mit Urheberhinweis', () => {
   assert.match(read('.gitignore'), /^\.env$/m);
 });
 
-test('zwei Einträge: file-aggregator (Viewer, absolute URL) und yakup (externe Kundenreferenz)', () => {
+test('zwei Einträge, beide mit eigener Detailseite im Viewer: file-aggregator und yakup (Kundenreferenz)', () => {
   const p = projects();
   assert.equal(p.length, 2);
   const y = p[1];
   assert.equal(y.id, 'yakup');
   assert.equal(y.name, 'Yakup – Schmerzfrei durch Bewegung');
-  assert.equal(y.external, true);
-  assert.equal(y.href, 'https://www.yakup-bewegung.de/');
-  assert.equal(y.file, undefined);
+  assert.equal(y.external, undefined);
+  assert.equal(y.href, undefined);
+  assert.equal(y.file, 'https://luport.de/yakup-referenz/');
   assert.equal(y.thumb, 'media/yakup.webp');
   assert.deepEqual(y.tags.map((t) => t.de ?? t), ['Website', 'Kundenprojekt', 'HTML/CSS']);
   assert.match(y.desc.de, /^Website für das Bewegungs- und Mobilitätscoaching von Yakup Filiz: schneller One-Pager mit Terminbuchung, ohne Build-Schritt\.$/);
@@ -60,8 +60,8 @@ test('keine externen Requests beim Laden, kein Personenname', () => {
   assert.ok(!NAME.test(read('index.html') + read('README.md')));
 });
 
-test('Untertitel: Werkzeuge öffnen sich hier, Kundenprojekte auf eigener Website', () => {
+test('Untertitel: Werkzeuge und Kundenprojekte öffnen sich hier', () => {
   const h = read('index.html');
-  assert.ok(h.includes('Kleine, maßgeschneiderte Software von Luport. Werkzeuge öffnen sich direkt hier, Kundenprojekte auf ihrer eigenen Website.'));
-  assert.ok(h.includes('Small, tailor-made software by Luport. Tools open right here, client projects on their own website.'));
+  assert.ok(h.includes('Kleine, maßgeschneiderte Software von Luport. Werkzeuge und Kundenprojekte öffnen sich direkt hier.'));
+  assert.ok(h.includes('Small, tailor-made software by Luport. Tools and client projects open right here.'));
 });
