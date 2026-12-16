@@ -25,7 +25,7 @@ test('Startseite: Hülle mit Akzent consulting, Marke Luport, Breadcrumb Luport 
 
 test('CNAME consulting.luport.de, README mit Urheberhinweis', () => {
   assert.equal(read('CNAME').trim(), 'consulting.luport.de');
-  assert.match(read('README.md'), /© Fabrizio La Verde \/ Luport\. Alle Rechte vorbehalten\./);
+  assert.match(read('README.md'), /© Luport\. Alle Rechte vorbehalten\./);
   assert.match(read('.gitignore'), /^\.env$/m);
 });
 
