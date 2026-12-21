@@ -13,11 +13,11 @@ const projects = () => {
   return JSON.parse(JSON.stringify(ctx.P));
 };
 
-test('Startseite: Hülle mit Akzent consulting, Marke Luport, Breadcrumb Luport Consulting', () => {
+test('Startseite: Hülle mit Akzent consulting, Marke Luport, Breadcrumb Luport / Consulting', () => {
   const h = read('index.html');
   assert.match(h, /<html lang="de" data-site="consulting"/);
   assert.match(h, /<a class="brand" href="https:\/\/luport\.de\/" target="_top"[^>]*>\s*<span class="dot"><\/span> Luport\s*<\/a>/);
-  assert.match(h, /id="crumb-area" href="\/">Luport Consulting<\/a>/);
+  assert.match(h, /<a class="root" href="https:\/\/luport\.de\/">Luport<\/a><\/li>\s*<li><a class="area" id="crumb-area" href="\/" aria-current="page">Consulting<\/a>/);
   assert.match(h, /Software · Werkzeuge · <span class="accent">Lösungen<\/span>/);
   assert.match(h, /Kleine, maßgeschneiderte Software von Luport\. Werkzeuge und Kundenprojekte öffnen sich direkt hier/);
   assert.match(h, /<iframe id="frame"/);
