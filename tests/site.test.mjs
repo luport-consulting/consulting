@@ -21,7 +21,7 @@ test('Startseite: Hülle mit Akzent consulting, Marke Luport, Breadcrumb Luport 
   assert.match(h, /Software · Werkzeuge · <span class="accent">Lösungen<\/span>/);
   assert.match(h, /Kleine, maßgeschneiderte Software von Luport\. Werkzeuge und Kundenprojekte öffnen sich direkt hier/);
   assert.match(h, /<iframe id="frame"/);
-  assert.ok(h.includes('href="https://luport.de/impressum.html"') && h.includes('href="https://luport.de/datenschutz.html"'));
+  assert.ok(h.includes('href="https://luport.de/impressum.html"') && h.includes('href="https://luport.de/privacy.html"'));
 });
 
 test('CNAME consulting.luport.de, README mit Urheberhinweis', () => {
